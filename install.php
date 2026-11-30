@@ -37,12 +37,12 @@ Price DECIMAL(15,2) NOT NULL);
 $stmt->execute();
 echo("Food Table is made<br>");
 
-$stmt = $conn->prepare("DROP TABLE IF EXSITS tblorder;
+$stmt = $conn->prepare("DROP TABLE IF EXISTS tblorder;
 CREATE TABLE tblorder
 (OrderID INT(4) UNSIGNED AUTO_INCREMENT PRIMARY KEY,
 UserID INT(4) NOT NULL,
 Dateplaced DATETIME NOT NULL,
-Status VARCHAR(20));
+Status VARCHAR(20) NOT NULL);
 ");
 $stmt->execute();
 echo("Orders table made<br>");
