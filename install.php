@@ -46,4 +46,14 @@ Status VARCHAR(20) NOT NULL);
 ");
 $stmt->execute();
 echo("Orders table made<br>");
+
+$stmt = $conn->prepare("DROP TABLE IF EXISTS tblbasket;
+CREATE TABLE tblbasket
+(OrderID INT(4) UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+FoodID INT(4) NOT NULL,
+Quantity INT(4) DEFAULT 1,
+PRIMARY KEY (OrderID,FoodID));
+");
+$stmt->execute();
+echo("Baskets table made<br>");
 ?>
